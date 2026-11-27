@@ -27,7 +27,7 @@
     <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px">
       <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
         <a href="{{ c.href }}" style="display:flex;flex-direction:column;gap:12px">
-          <div style="height:400px;filter:{{ imgFilter }}"><image-slot id="{{ c.gslot }}" src="{{ c.src }}" shape="rect" placeholder="{{ c.name }}"></image-slot></div>
+          <div style="height:400px;position:relative;filter:{{ imgFilter }}"><image-slot id="{{ c.gslot }}" src="{{ c.src }}" shape="rect" placeholder="{{ c.name }}"></image-slot><div style="position:absolute;inset:0;display:{{ c.soonDisp }};flex-direction:column;justify-content:space-between;padding:24px;background:var(--color-text);color:var(--color-bg)"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">In the darkroom</span><span style="font-family:var(--font-heading);font-weight:800;font-size:48px;line-height:.92;letter-spacing:-.03em">Coming<br>soon<span style="color:var(--color-accent)">.</span></span></div></div>
           <div style="display:flex;justify-content:space-between;border-top:2px solid var(--color-divider);padding-top:10px;font-weight:800;font-size:18px"><span>{{ c.name }}</span><span style="color:var(--color-accent);font-size:{{ c.tagSize }}">{{ c.tag }}</span></div>
         </a>
       </sc-for>
@@ -42,7 +42,7 @@ class Component extends DCLogic {
     const data = [['Fashion','a-g3'],['Commercial','a-g4'],['Weddings','a-g1'],['Portraits','a-g2'],['Food','a-g5'],['Cars','a-g6'],['Travel','a-g7'],['Photo Essays','a-g8']];
     return {
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
-      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: i >= 4 ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: i >= 4 ? '13px' : '18px', href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html' })),
+      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: i >= 4 ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: i >= 4 ? '13px' : '18px', soonDisp: i >= 4 ? 'flex' : 'none', href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html' })),
     };
   }
 }
