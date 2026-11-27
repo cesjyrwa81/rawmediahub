@@ -42,7 +42,7 @@ class Component extends DCLogic {
     const data = [['Fashion','a-g3'],['Commercial','a-g4'],['Weddings','a-g1'],['Portraits','a-g2'],['Food','a-g5'],['Cars','a-g6'],['Travel','a-g7'],['Photo Essays','a-g8']];
     return {
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
-      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: i >= 4 ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: i >= 4 ? '13px' : '18px', href: encodeURI('Portfolio - ' + name + '.dc.html') })),
+      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: i >= 4 ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: i >= 4 ? '13px' : '18px', href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html' })),
     };
   }
 }

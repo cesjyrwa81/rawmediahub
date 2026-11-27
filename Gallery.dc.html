@@ -78,7 +78,7 @@ class Component extends DCLogic {
     ];
     let i = cats.findIndex(c => c[0] === this.props.category);
     if (i < 0) i = 0;
-    const L = cats.length, href = k => encodeURI('Portfolio - ' + cats[k][0] + '.dc.html');
+    const L = cats.length, href = k => ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[cats[k][0]] + '.html';
     const slug = cats[i][0].toLowerCase().replace(/\s+/g, '-');
     const prev = (i - 1 + L) % L, next = (i + 1) % L;
     const v = {
