@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
+</helmet>
+<div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
+  <nav style="display:flex;align-items:center;gap:32px;padding:14px 48px;border-bottom:2px solid var(--color-divider)">
+    <a href="index.html" style="margin-right:auto;display:flex;align-items:center;gap:14px"><img src="assets/logo.png" alt="" style="display:block;width:56px;height:56px"><span style="font-family:var(--font-heading);font-weight:800;font-size:15px;letter-spacing:.12em">RAW MEDIA HUB</span></a>
+    <a href="work.html" style="font-size:14px;font-weight:600">Work</a>
+    <a href="about.html" style="font-size:14px;font-weight:600">About</a>
+    <a href="services.html" style="font-size:14px;font-weight:600;color:var(--color-accent-700)">Services</a>
+    <a href="contact.html" style="font-size:14px;font-weight:600">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Book a shoot</a>
+  </nav>
+  <section style="padding:56px 48px 64px;border-bottom:2px solid var(--color-divider)">
+    <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:24px"><a href="services.html">← All services</a></div>
+    <h1 style="font-size:clamp(64px,9vw,140px);line-height:.9;letter-spacing:-.045em;margin:0 0 20px -6px">Wedding packages<span style="color:var(--color-accent)">.</span></h1>
+    <p style="font-size:17px;line-height:1.6;color:var(--color-neutral-800);max-width:56ch;margin:0 0 40px">Every package includes a planning call, a tightly edited gallery and full print rights. Weddings book 9–12 months ahead.</p><div style="display:flex;align-items:center;gap:12px;border-top:2px solid var(--color-accent);border-bottom:2px solid var(--color-accent);padding:14px 0;margin:0 0 40px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--color-accent-700)">Packages &amp; prices coming soon — contact us for a quote</div>
+    <div style="display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,2fr);gap:24px;padding:28px 0;border-top:2px solid var(--color-divider);align-items:baseline"><span style="color:var(--color-accent);font-weight:800">01</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-heading);font-weight:800;font-size:32px;letter-spacing:-.02em">Elopement</span><span style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700)">Up to 3 hours</span></div><span style="font-size:16px;line-height:1.6;color:var(--color-neutral-800)">Ceremony and portraits for two plus a handful of guests. 150+ edited images, online gallery.</span></div>
+    <div style="display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,2fr);gap:24px;padding:28px 0;border-top:2px solid var(--color-divider);align-items:baseline"><span style="color:var(--color-accent);font-weight:800">02</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-heading);font-weight:800;font-size:32px;letter-spacing:-.02em">Essentials</span><span style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700)">6 hours, one photographer</span></div><span style="font-size:16px;line-height:1.6;color:var(--color-neutral-800)">Getting ready through first dance. 400+ edited images, online gallery, print release.</span></div>
+    <div style="display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,2fr);gap:24px;padding:28px 0;border-top:2px solid var(--color-divider);align-items:baseline"><span style="color:var(--color-accent);font-weight:800">03</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-heading);font-weight:800;font-size:32px;letter-spacing:-.02em">Signature</span><span style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700)">Full day, two photographers</span></div><span style="font-size:16px;line-height:1.6;color:var(--color-neutral-800)">Everything from prep to send-off, engagement shoot, 700+ images and a 30-page printed album.</span></div>
+    <div style="display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,2fr);gap:24px;padding:28px 0;border-top:2px solid var(--color-divider);align-items:baseline"><span style="color:var(--color-accent);font-weight:800">04</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:var(--font-heading);font-weight:800;font-size:32px;letter-spacing:-.02em">Editorial</span><span style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700)">Full day + rehearsal, two photographers</span></div><span style="font-size:16px;line-height:1.6;color:var(--color-neutral-800)">The complete story with a magazine-style 50-page album, parent albums and next-day preview.</span></div>
+    <div style="border-top:2px solid var(--color-divider);padding-top:32px;display:flex;gap:12px;flex-wrap:wrap"><a href="contact.html" class="btn btn-primary">Check my date →</a><a href="weddings.html" class="btn btn-ghost">See wedding work</a></div>
+  </section>
+  <footer style="display:flex;justify-content:space-between;padding:22px 48px;border-top:2px solid var(--color-divider);font-size:13px;color:var(--color-neutral-700)"><span>© 2026 Raw Media Hub</span><span style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><a href="https://facebook.com/rawmediahub" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a href="https://instagram.com/rawmediahub" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://youtube.com/@rawmediahub" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a><a href="mailto:kjvkids@icloud.com" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>kjvkids@icloud.com</span></a></span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

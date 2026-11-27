@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>html{scroll-behavior:smooth}body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
+</helmet>
+<div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
+  <nav style="display:flex;align-items:center;gap:32px;padding:14px 48px;border-bottom:2px solid var(--color-divider)">
+    <a href="index.html" style="margin-right:auto;display:flex;align-items:center;gap:14px"><img src="assets/logo.png" alt="" style="display:block;width:56px;height:56px"><span style="font-family:var(--font-heading);font-weight:800;font-size:15px;letter-spacing:.12em">RAW MEDIA HUB</span></a>
+    <a href="work.html" style="font-size:14px;font-weight:600">Work</a>
+    <a href="about.html" style="font-size:14px;font-weight:600">About</a>
+    <a href="services.html" style="font-size:14px;font-weight:600">Services</a>
+    <a href="contact.html" style="font-size:14px;font-weight:600">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Book a shoot</a>
+  </nav>
+  <header style="padding:28px 48px 0">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">
+      <span>Issue Nº 01 — Portfolio</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 14px">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+          <a href="{{ c.href }}">{{ c.name }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(160px,23vw,330px);line-height:.82;letter-spacing:-.055em;margin:40px 0 0 -14px">RAW<span style="color:var(--color-accent)">.</span></h1>
+  </header>
+  <section style="display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;padding:32px 48px 64px;border-bottom:2px solid var(--color-divider)">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="position:relative;height:880px">
+        <div style="position:absolute;inset:0;opacity:{{ coverOp }};pointer-events:{{ coverPe }};transition:opacity .45s ease;filter:{{ imgFilter }}"><image-slot id="a-hero" src="assets/cover.png" shape="rect" placeholder="Cover image — your strongest frame"></image-slot></div>
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="0">
+          <div style="position:absolute;inset:0;opacity:{{ c.op }};pointer-events:{{ c.pe }};transition:opacity .45s ease;filter:{{ imgFilter }}"><image-slot id="{{ c.gslot }}" src="{{ c.src }}" shape="rect" placeholder="{{ c.hph }}"></image-slot></div>
+          <div style="position:absolute;inset:0;display:{{ c.soonDisp }};opacity:{{ c.op }};transition:opacity .45s ease;pointer-events:none;background:var(--color-text);color:var(--color-bg);flex-direction:column;justify-content:space-between;padding:48px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600"><span>{{ c.n }} — {{ c.name }}</span><span style="color:var(--color-accent-400)">In the darkroom</span></div>
+            <div style="font-family:var(--font-heading);font-weight:800;font-size:clamp(72px,9vw,140px);line-height:.88;letter-spacing:-.045em">Coming<br>soon<span style="color:var(--color-accent)">.</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--color-neutral-700)"><span>{{ caption }}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:2px solid var(--color-divider)">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+        <a href="{{ c.href }}" onMouseEnter="{{ c.enter }}" onFocus="{{ c.enter }}" style="display:grid;grid-template-columns:36px 1fr auto;gap:4px 12px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--color-divider);color:{{ c.color }};transition:color .2s">
+          <span style="color:var(--color-accent);font-weight:800;font-size:13px">{{ c.n }}</span>
+          <span style="font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:1.05;letter-spacing:-.015em">{{ c.line }}</span>
+          <span style="font-size:18px;font-weight:800;color:var(--color-accent);opacity:{{ c.op }};transition:opacity .2s">→</span>
+          <span style="grid-column:2 / 4;font-size:14px;line-height:1.45;color:var(--color-neutral-700)">{{ c.sub }}</span>
+        </a>
+      </sc-for>
+      <a href="work.html" class="btn btn-ghost" style="margin-top:auto;align-self:flex-start;padding-left:0">See the full portfolio →</a>
+    </div>
+  </section>
+  <section style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:64px 48px;border-bottom:2px solid var(--color-divider)">
+    <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--color-accent-700)">Editor’s letter</div>
+    <div style="display:flex;flex-direction:column;gap:28px"><p style="font-family:var(--font-heading);font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:0">No filters, no fake smiles, no five hundred near-duplicates. Just the frames worth keeping — composed, edited, and delivered like they’re going to print. Every shoot is treated as an editorial from first brief to final frame — and available on assignment anywhere in the world.</p>
+      <p style="font-family:var(--font-heading);font-weight:400;font-size:32px;line-height:1.2;letter-spacing:-.01em;color:var(--color-neutral-800);margin:0">A boutique studio for fashion, commercial, weddings, portraits, food, cars, travel, and long-form photo essays. Calm on set, exacting in the edit, and allergic to the over-filtered look.</p>
+      <a href="contact.html" class="btn btn-primary" style="align-self:flex-start">Let’s plan your shoot →</a>
+    </div>
+  </section>
+  
+  <footer style="display:flex;justify-content:space-between;padding:22px 48px;font-size:13px;color:var(--color-neutral-700)"><span>© 2026 Raw Media Hub</span><span style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><a href="https://facebook.com/rawmediahub" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a href="https://instagram.com/rawmediahub" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://youtube.com/@rawmediahub" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube @rawmediahub" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg></a><a href="mailto:kjvkids@icloud.com" style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>kjvkids@icloud.com</span></a></span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;grayscale&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { active: -1 };
+  renderVals() {
+    const data = [
+      ['Fashion', 'Fashion, after hours.', 'Editorials and lookbooks with a point of view.', 'Editorials and lookbooks with creative direction.', '$1,800+', 'a-g3'],
+      ['Commercial', 'Product, made desirable.', 'Campaign imagery that sells quietly.', 'Product, campaign and e-commerce imagery.', 'Quote', 'a-g4'],
+      ['Weddings', 'BRB. At the wedding.', 'Ceremonies told as a story, not a checklist.', 'Full day, two shooters, printed album.', '$3,200+', 'a-g1'],
+      ['Portraits', 'Portraits with nothing to hide.', 'Natural light, honest faces.', '90 minutes, studio or location, 15 retouched.', '$450+', 'a-g2'],
+      ['Food', 'Food, plated in light.', 'Menus, cookbooks and restaurant stories.', 'Menus, cookbooks and restaurant openings.', '$900+', 'a-g5'],
+      ['Cars', 'Cars, in motion and at rest.', 'Rolling shots, details, dealership work.', 'Rolling shots, studio details, launches.', '$1,200+', 'a-g6'],
+      ['Travel', 'Travel, without the postcard.', 'Places as they feel, not as advertised.', 'Destination, hospitality and tourism briefs.', 'Quote', 'a-g7'],
+      ['Photo Essays', 'The long read, in pictures.', 'Personal projects told over many frames.', 'Documentary and editorial commissions.', 'Commission', 'a-g8'],
+    ];
+    const a = this.state.active;
+    const filter = (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none';
+    const cats = data.map(([name, line, sub, svc, price, gslot], i) => {
+        const slug = name.toLowerCase().replace(/\s+/g, '-');
+        return {
+          n: String(i + 1).padStart(2, '0'), name, line, sub: i >= 4 ? 'Coming soon' : sub, svc, price, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '',
+          href: encodeURI('Portfolio - ' + name + '.dc.html'),
+          soonDisp: i >= 4 ? 'flex' : 'none', hslot: 'h-' + slug, hph: name + ' — same image as its Portfolio cover',
+          op: i === a ? 1 : 0, pe: i === a ? 'auto' : 'none',
+          color: i === a ? 'var(--color-accent-700)' : 'var(--color-text)',
+          enter: () => this.setState({ active: i }),
+        };
+      });
+    return {
+      cats, services: cats.slice(0, 4),
+      imgFilter: filter,
+      coverOp: a === -1 ? 1 : 0,
+      coverPe: a === -1 ? 'auto' : 'none',
+      caption: a === -1 ? 'Cover — Issue Nº 01' : String(a + 1).padStart(2, '0') + ' — ' + data[a][0],
+      resetHero: () => this.setState({ active: -1 }),
+    };
+  }
+}
+</script>
+</body>
+</html>
