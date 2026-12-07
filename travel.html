@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="ds/styles.css">
 <link rel="stylesheet" href="responsive.css">
 <script src="ds/ds_bundle.js"></script>
-<script src="./image-slot.js"></script>
+<script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
@@ -75,7 +75,7 @@ class Component extends DCLogic {
       ['Food', 'Menus, cookbooks and restaurant stories, plated in light.'],
       ['Cars', 'Rolling shots, studio details and launches.'],
       ['Travel', 'Places as they feel, not as advertised.'],
-      ['Photo Essays', 'Personal projects and documentary work, told over many frames.'],
+      ['Photo Essays', 'Personal projects and documentary work shot handheld and unscripted.'],
     ];
     let i = cats.findIndex(c => c[0] === "Travel");
     if (i < 0) i = 0;
@@ -87,7 +87,7 @@ class Component extends DCLogic {
       prevName: cats[prev][0], prevHref: href(prev), nextName: cats[next][0], nextHref: href(next),
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
     };
-    const photos = { weddings: 11, fashion: 7, commercial: 3, portraits: 8 };
+    const photos = { weddings: 11, fashion: 21, commercial: 3, portraits: 8, food: 7, cars: 18 };
     const cols = { 1: 'span 7', 4: 'span 4', 5: 'span 4', 6: 'span 4', 7: 'span 5', 8: 'span 7', 9: 'span 6', 10: 'span 6', 11: '1 / -1' };
     const count = photos[slug] || 0;
     for (let k = 1; k <= 11; k++) {

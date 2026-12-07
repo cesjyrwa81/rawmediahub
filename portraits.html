@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="ds/styles.css">
 <link rel="stylesheet" href="responsive.css">
 <script src="ds/ds_bundle.js"></script>
-<script src="./image-slot.js"></script>
+<script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
@@ -38,20 +38,11 @@
     <p style="font-size:17px;line-height:1.6;color:var(--color-neutral-800);max-width:48ch;margin:0">This gallery is being edited now. Planning a {{ nameLower }} shoot in the meantime? Let’s talk.</p>
     <a href="contact.html" class="btn btn-primary" style="align-self:flex-start">Start an enquiry →</a>
   </section>
-  <section data-r="gallery" style="display:{{ gridDisp }};grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:48px clamp(20px,4vw,48px) 64px;border-bottom:2px solid var(--color-divider)">
-    <div style="grid-column:{{ col1 }};display:{{ disp1 }};height:820px;filter:{{ imgFilter }}"><image-slot id="{{ s1 }}" src="{{ src1 }}" shape="rect" placeholder="Lead image"></image-slot></div>
-    <div data-r="pair" style="grid-column:span 5;display:grid;grid-template-rows:1fr 1fr;gap:24px;height:820px">
-      <div style="filter:{{ imgFilter }}"><image-slot id="{{ s2 }}" src="{{ src2 }}" shape="rect" placeholder="Image 02"></image-slot></div>
-      <div style="filter:{{ imgFilter }}"><image-slot id="{{ s3 }}" src="{{ src3 }}" shape="rect" placeholder="Image 03"></image-slot></div>
-    </div>
-    <div style="grid-column:{{ col4 }};display:{{ disp4 }};height:480px;filter:{{ imgFilter }}"><image-slot id="{{ s4 }}" src="{{ src4 }}" shape="rect" placeholder="Image 04"></image-slot></div>
-    <div style="grid-column:{{ col5 }};display:{{ disp5 }};height:480px;filter:{{ imgFilter }}"><image-slot id="{{ s5 }}" src="{{ src5 }}" shape="rect" placeholder="Image 05"></image-slot></div>
-    <div style="grid-column:{{ col6 }};display:{{ disp6 }};height:480px;filter:{{ imgFilter }}"><image-slot id="{{ s6 }}" src="{{ src6 }}" shape="rect" placeholder="Image 06"></image-slot></div>
-    <div style="grid-column:{{ col7 }};display:{{ disp7 }};height:620px;filter:{{ imgFilter }}"><image-slot id="{{ s7 }}" src="{{ src7 }}" shape="rect" placeholder="Image 07"></image-slot></div>
-    <div style="grid-column:{{ col8 }};display:{{ disp8 }};height:620px;filter:{{ imgFilter }}"><image-slot id="{{ s8 }}" src="{{ src8 }}" shape="rect" placeholder="Image 08"></image-slot></div>
-    <div style="grid-column:{{ col9 }};display:{{ disp9 }};height:560px;filter:{{ imgFilter }}"><image-slot id="{{ s9 }}" src="{{ src9 }}" shape="rect" placeholder="Image 09"></image-slot></div>
-    <div style="grid-column:{{ col10 }};display:{{ disp10 }};height:560px;filter:{{ imgFilter }}"><image-slot id="{{ s10 }}" src="{{ src10 }}" shape="rect" placeholder="Image 10"></image-slot></div>
-    <div style="grid-column:{{ col11 }};display:{{ disp11 }};height:720px;filter:{{ imgFilter }}"><image-slot id="{{ s11 }}" src="{{ src11 }}" shape="rect" placeholder="Image 11"></image-slot></div>
+  <section style="display:{{ gridDisp }};flex-direction:column;gap:24px;padding:48px clamp(20px,4vw,48px) 64px;border-bottom:2px solid var(--color-divider)">
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6675 1 0;min-width:0;aspect-ratio:1335/2000;background:var(--color-neutral-200)"><image-slot id="portraits-1" src="assets/slots/portraits-1.png" shape="rect" fit="cover" placeholder="portraits 01"></image-slot></div><div style="flex:1.5004 1 0;min-width:0;aspect-ratio:2000/1333;background:var(--color-neutral-200)"><image-slot id="portraits-2" src="assets/portraits/02.jpg" shape="rect" fit="cover" placeholder="portraits 02"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.5004 1 0;min-width:0;aspect-ratio:2000/1333;background:var(--color-neutral-200)"><image-slot id="portraits-3" src="assets/portraits/03.jpg" shape="rect" fit="cover" placeholder="portraits 03"></image-slot></div><div style="flex:1.4981 1 0;min-width:0;aspect-ratio:2000/1335;background:var(--color-neutral-200)"><image-slot id="portraits-4" src="assets/portraits/04.jpg" shape="rect" fit="cover" placeholder="portraits 04"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.5026 1 0;min-width:0;aspect-ratio:2000/1331;background:var(--color-neutral-200)"><image-slot id="portraits-5" src="assets/portraits/05.jpg" shape="rect" fit="cover" placeholder="portraits 05"></image-slot></div><div style="flex:1.5004 1 0;min-width:0;aspect-ratio:2000/1333;background:var(--color-neutral-200)"><image-slot id="portraits-6" src="assets/portraits/06.jpg" shape="rect" fit="cover" placeholder="portraits 06"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.4981 1 0;min-width:0;aspect-ratio:2000/1335;background:var(--color-neutral-200)"><image-slot id="portraits-7" src="assets/portraits/07.jpg" shape="rect" fit="cover" placeholder="portraits 07"></image-slot></div><div style="flex:0.6665 1 0;min-width:0;aspect-ratio:1333/2000;background:var(--color-neutral-200)"><image-slot id="portraits-8" src="assets/portraits/08.jpg" shape="rect" fit="cover" placeholder="portraits 08"></image-slot></div></div>
   </section>
   <section style="display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--color-divider)">
     <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:40px clamp(20px,4vw,48px);border-right:2px solid var(--color-divider)"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">← Previous</span><span style="font-family:var(--font-heading);font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-.03em">{{ prevName }}</span></a>
@@ -75,7 +66,7 @@ class Component extends DCLogic {
       ['Food', 'Menus, cookbooks and restaurant stories, plated in light.'],
       ['Cars', 'Rolling shots, studio details and launches.'],
       ['Travel', 'Places as they feel, not as advertised.'],
-      ['Photo Essays', 'Personal projects and documentary work, told over many frames.'],
+      ['Photo Essays', 'Personal projects and documentary work shot handheld and unscripted.'],
     ];
     let i = cats.findIndex(c => c[0] === "Portraits");
     if (i < 0) i = 0;
@@ -87,7 +78,7 @@ class Component extends DCLogic {
       prevName: cats[prev][0], prevHref: href(prev), nextName: cats[next][0], nextHref: href(next),
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
     };
-    const photos = { weddings: 11, fashion: 7, commercial: 3, portraits: 8 };
+    const photos = { weddings: 11, fashion: 21, commercial: 3, portraits: 8, food: 7, cars: 18 };
     const cols = { 1: 'span 7', 4: 'span 4', 5: 'span 4', 6: 'span 4', 7: 'span 5', 8: 'span 7', 9: 'span 6', 10: 'span 6', 11: '1 / -1' };
     const count = photos[slug] || 0;
     for (let k = 1; k <= 11; k++) {
@@ -97,7 +88,7 @@ class Component extends DCLogic {
     if (count === 7) v.col7 = '1 / -1';
     const soon = ['food', 'cars', 'travel', 'photo-essays'].includes(slug) && !count;
     v.soonDisp = soon ? 'flex' : 'none';
-    v.gridDisp = soon ? 'none' : 'grid';
+    v.gridDisp = soon ? 'none' : 'flex';
     v.nameLower = cats[i][0].toLowerCase();
     for (let k = 1; k <= 11; k++) {
       v['s' + k] = slug + '-' + k;

@@ -15,4 +15,13 @@ img{max-width:100%}
 [data-r~=nav]>a.btn{display:none}
 [data-r~=foot]{flex-direction:column;gap:14px;align-items:flex-start}
 [data-r~=gallery]{grid-template-columns:minmax(0,1fr)!important}
+[data-r~=jrow]{flex-direction:column;gap:16px!important}
+[data-r~=jrow]>div{flex:none!important;width:100%;max-width:none!important}
+[data-r~=essay-card]{aspect-ratio:auto!important;display:flex;flex-direction:column}
+[data-r~=essay-card]>img{aspect-ratio:3/2;height:auto!important}
+[data-r~=essay-txt]{position:static!important;width:100%!important;background:var(--color-text)!important}
+}
+@media (max-width:760px){
+h1,h2{overflow-wrap:break-word;hyphens:manual}
+body{-webkit-text-size-adjust:100%}
 }

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="ds/styles.css">
 <link rel="stylesheet" href="responsive.css">
 <script src="ds/ds_bundle.js"></script>
-<script src="./image-slot.js"></script>
+<script src="./image-slot.js" data-edit></script>
 <style>html{scroll-behavior:smooth}body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
@@ -76,23 +76,23 @@ class Component extends DCLogic {
   state = { active: -1 };
   renderVals() {
     const data = [
-      ['Fashion', 'Fashion, after hours.', 'Editorials and lookbooks with a point of view.', 'Editorials and lookbooks with creative direction.', '$1,800+', 'a-g3'],
-      ['Commercial', 'Product, made desirable.', 'Campaign imagery that sells quietly.', 'Product, campaign and e-commerce imagery.', 'Quote', 'a-g4'],
+      ['Fashion', 'Fashion, after hours.', 'Editorials and lookbooks with a POV.', 'Editorials and lookbooks with creative direction.', '$1,800+', 'a-g3'],
+      ['Commercial', 'Product, made desirable.', 'Ad campaigns that click.', 'Product, campaign and e-commerce imagery.', 'Quote', 'a-g4'],
       ['Weddings', 'BRB. At the wedding.', 'Ceremonies told as a story, not a checklist.', 'Full day, two shooters, printed album.', '$3,200+', 'a-g1'],
-      ['Portraits', 'Portraits with nothing to hide.', 'Natural light, honest faces.', '90 minutes, studio or location, 15 retouched.', '$450+', 'a-g2'],
+      ['Portraits', 'Portraits with nothing to hide.', 'From sunlight to mono lights.', '90 minutes, studio or location, 15 retouched.', '$450+', 'a-g2'],
       ['Food', 'Food, plated in light.', 'Menus, cookbooks and restaurant stories.', 'Menus, cookbooks and restaurant openings.', '$900+', 'a-g5'],
       ['Cars', 'Cars, in motion and at rest.', 'Rolling shots, details, dealership work.', 'Rolling shots, studio details, launches.', '$1,200+', 'a-g6'],
       ['Travel', 'Travel, without the postcard.', 'Places as they feel, not as advertised.', 'Destination, hospitality and tourism briefs.', 'Quote', 'a-g7'],
-      ['Photo Essays', 'The long read, in pictures.', 'Personal projects told over many frames.', 'Documentary and editorial commissions.', 'Commission', 'a-g8'],
+      ['Photo Essays', 'Hidden stories, in plain sight.', 'Handheld and unscripted.', 'Documentary and editorial commissions.', 'Commission', 'a-g8'],
     ];
     const a = this.state.active;
     const filter = (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none';
     const cats = data.map(([name, line, sub, svc, price, gslot], i) => {
         const slug = name.toLowerCase().replace(/\s+/g, '-');
         return {
-          n: String(i + 1).padStart(2, '0'), name, line, sub: i >= 4 ? 'Coming soon' : sub, svc, price, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '',
+          n: String(i + 1).padStart(2, '0'), name, line, sub: (i >= 4 && name !== 'Food' && name !== 'Photo Essays' && name !== 'Cars') ? 'Coming soon' : sub, svc, price, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/hover.jpg', Commercial: 'assets/commercial/hover.jpg', Portraits: 'assets/portraits/01.jpg', Food: 'assets/food/01.jpg', 'Photo Essays': 'assets/photo-essays/cover.jpg', Cars: 'assets/cars/13.jpg' })[name] || '',
           href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html',
-          soonDisp: i >= 4 ? 'flex' : 'none', hslot: 'h-' + slug, hph: name + ' — same image as its Portfolio cover',
+          soonDisp: (i >= 4 && name !== 'Food' && name !== 'Photo Essays' && name !== 'Cars') ? 'flex' : 'none', hslot: 'h-' + slug, hph: name + ' — same image as its Portfolio cover',
           op: i === a ? 1 : 0, pe: i === a ? 'auto' : 'none',
           color: i === a ? 'var(--color-accent-700)' : 'var(--color-text)',
           enter: () => this.setState({ active: i }),

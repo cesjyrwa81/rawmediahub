@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="ds/styles.css">
 <link rel="stylesheet" href="responsive.css">
 <script src="ds/ds_bundle.js"></script>
-<script src="./image-slot.js"></script>
+<script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
@@ -43,7 +43,7 @@ class Component extends DCLogic {
     const data = [['Fashion','a-g3'],['Commercial','a-g4'],['Weddings','a-g1'],['Portraits','a-g2'],['Food','a-g5'],['Cars','a-g6'],['Travel','a-g7'],['Photo Essays','a-g8']];
     return {
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
-      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/01.jpg', Commercial: 'assets/commercial/01.jpg', Portraits: 'assets/portraits/01.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: i >= 4 ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: i >= 4 ? '13px' : '18px', soonDisp: i >= 4 ? 'flex' : 'none', href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html' })),
+      cats: data.map(([name, gslot], i) => ({ name, gslot, src: ({ Weddings: 'assets/weddings/01.jpg', Fashion: 'assets/fashion/hover.jpg', Commercial: 'assets/commercial/hover.jpg', Portraits: 'assets/portraits/01.jpg', Food: 'assets/food/01.jpg', 'Photo Essays': 'assets/photo-essays/cover.jpg', Cars: 'assets/cars/13.jpg' })[name] || '', n: String(i + 1).padStart(2, '0'), tag: (i >= 4 && name !== 'Food' && name !== 'Photo Essays' && name !== 'Cars') ? 'Coming soon' : String(i + 1).padStart(2, '0'), tagSize: (i >= 4 && name !== 'Food' && name !== 'Photo Essays' && name !== 'Cars') ? '13px' : '18px', soonDisp: (i >= 4 && name !== 'Food' && name !== 'Photo Essays' && name !== 'Cars') ? 'flex' : 'none', href: ({Weddings:'weddings',Portraits:'portraits',Fashion:'fashion',Commercial:'commercial',Food:'food',Cars:'cars',Travel:'travel','Photo Essays':'photo-essays'})[name] + '.html' })),
     };
   }
 }
