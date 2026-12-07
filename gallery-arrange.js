@@ -17,7 +17,7 @@
     const st = state(), byId = Object.fromEntries(cells.map(c => [idOf(c), c]));
     sec.querySelectorAll('[data-r="jrow"]').forEach(r => r.remove());
     const rows = []; let cur = [], sum = 0;
-    st.order.forEach(id => { const c = byId[id], r = ratio(c); if (cur.length && (sum + r > 3.3 || cur.length === 3)) { rows.push(cur); cur = []; sum = 0; } cur.push(c); sum += r; });
+    st.order.forEach(id => { const c = byId[id], r = ratio(c); if (c.hasAttribute('data-solo')) { if (cur.length) rows.push(cur); rows.push([c]); cur = []; sum = 0; return; } if (cur.length && (sum + r > 3.3 || cur.length === 3)) { rows.push(cur); cur = []; sum = 0; } cur.push(c); sum += r; });
     if (cur.length) rows.push(cur);
     rows.forEach(r => { const row = document.createElement('div'); row.setAttribute('data-r', 'jrow'); row.style.cssText = 'display:flex;gap:24px';
       r.forEach(c => { c.style.maxWidth = (r.length === 1 && ratio(c) < 1) ? 'calc((100% - 48px) / 3)' : ''; row.appendChild(c); }); sec.insertBefore(row, tray); });
