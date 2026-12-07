@@ -13,6 +13,7 @@
 <script src="ds/ds_bundle.js"></script>
 <script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
+<script src="./protect.js"></script>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
   <nav data-r="nav" style="display:flex;align-items:center;gap:32px;padding:14px clamp(20px,4vw,48px);border-bottom:2px solid var(--color-divider)">
@@ -35,15 +36,15 @@
   <section style="padding:48px clamp(20px,4vw,48px) 72px;border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:64px">
     <sc-for list="{{ essays }}" as="e" hint-placeholder-count="1">
       <a href="{{ e.href }}" style="display:flex;flex-direction:column;gap:16px;color:var(--color-text)">
-        <div data-r="essay-card" style="position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--color-neutral-200)">
-          <img src="{{ e.cover }}" alt="{{ e.title }}" style="display:block;width:100%;height:100%;object-fit:cover">
-          <div data-r="essay-txt" style="position:absolute;top:0;bottom:0;left:0;width:50%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:clamp(24px,3.5vw,56px);background:linear-gradient(90deg,color-mix(in srgb,var(--color-text) 82%,transparent) 0%,color-mix(in srgb,var(--color-text) 62%,transparent) 75%,transparent 100%);color:var(--color-bg)">
+        <div data-r="essay-card" style="position:relative;aspect-ratio:16/9;background:var(--color-neutral-200)">
+          <img src="{{ e.cover }}" alt="{{ e.title }}" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+          <div data-r="essay-txt" style="position:relative;min-height:100%;width:50%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:clamp(24px,3.5vw,56px);background:linear-gradient(90deg,color-mix(in srgb,var(--color-text) 82%,transparent) 0%,color-mix(in srgb,var(--color-text) 62%,transparent) 75%,transparent 100%);color:var(--color-bg)">
             <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">Essay {{ e.num }} · {{ e.meta }}</span>
+            <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(28px,3.6vw,56px);line-height:.95;letter-spacing:-.035em;margin:0;color:var(--color-bg)">{{ e.title }}<span style="color:var(--color-accent)">.</span></h2>
             <p style="font-size:clamp(15px,1.3vw,19px);line-height:1.6;margin:0;max-width:44ch;text-wrap:pretty">{{ e.story }}</p>
             <span style="font-size:14px;font-weight:600">View the essay →</span>
           </div>
         </div>
-        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-.03em;margin:0;border-top:2px solid var(--color-divider);padding-top:14px">{{ e.title }}<span style="color:var(--color-accent)">.</span></h2>
       </a>
     </sc-for>
   </section>
@@ -63,10 +64,10 @@ class Component extends DCLogic {
   renderVals() {
     const cats = [
       ['Fashion', 'Editorials, lookbooks and campaigns for labels with a point of view.'],
-      ['Commercial', 'Product and campaign imagery that sells quietly.'],
-      ['Weddings', 'Ceremonies told as a story, not a checklist.'],
-      ['Portraits', 'Natural light, honest faces, frames worth framing.'],
-      ['Food', 'Menus, cookbooks and restaurant stories, plated in light.'],
+      ['Commercial', 'Product and ad campaign imagery that elevates.'],
+      ['Weddings', 'Ceremonies told as a story, artfully documented. Not a black and white checklist with zero spontaneity.'],
+      ['Portraits', 'Captured moments, frozen in time.'],
+      ['Food', 'Flavour and nutrition as works of art.'],
       ['Cars', 'Rolling shots, studio details and launches.'],
       ['Travel', 'Places as they feel, not as advertised.'],
       ['Photo Essays', 'Personal projects and documentary work shot handheld and unscripted.'],
@@ -98,7 +99,8 @@ class Component extends DCLogic {
       v['src' + k] = k <= (photos[slug] || 0) ? 'assets/' + slug + '/' + String(k).padStart(2, '0') + '.jpg' : '';
     }
     v.essays = [
-      { title: 'The Afghan Baker', href: 'the-afghan-baker.html', cover: 'assets/photo-essays/the-afghan-baker/14.jpg', meta: '14 frames · Dubai', story: "Amidst the flashy skyscrapers and expensive cars, a basic neighbourhood tandoor bakery still exists and serves dinner time rush in Dubai. Behind a steel serving window, a staff of three men — one to shape the doughs into dimpled flat breads, one to put them into the tandoor, and the third to serve customers and receive payment. They exist to sell one product and one product only — the humble Afghan naan." },
+      { title: 'The Afghan Baker', href: 'the-afghan-baker.html', cover: 'assets/photo-essays/the-afghan-baker/14.jpg', meta: '13 frames · Dubai', story: "Amidst the flashy skyscrapers, expensive cars, and bright lights of big city life, a basic neighbourhood tandoor bakery still exists and competes in business as they faithfully serve dinnertime rush in Dubai. Behind a glass and aluminium serving window, a staff of three men—one to shape the dough into dimpled flat bread, the other to put them into the tandoor, and a third to serve customers—exist to sell one product and one product only—the humble Afghan naan." },
+      { title: 'Global Village', href: 'global-village.html', cover: 'assets/photo-essays/global-village/21.jpg', meta: '23 frames · Dubai', story: "On the edge of Dubai, every year from October to May when the mercury finally cools and outdoor living resumes, Global Village opens their gates to guests. Global Village is a carnival of borrowed skylines from around the world—Syrian drummers stamp beneath stone arch façades, Yemeni traders hold court over mountains of spices, Turkish lanterns glow red above narrow aisles, and a Ferris wheel turns slowly over it all. It is a place where you can take selfies in Japan, Bahrain, UAE, Russia, Korea, and even in a European Christmas Market all in 1 evening. Where one can buy genuine frankincense from Oman or Yemen to beautiful lanterns from Morocco or Turkey to cheap plastic toys found everywhere else in the world. Eclectic and amusing are sure to greet you here." },
     ].map((e, k) => ({ ...e, num: String(k + 1).padStart(2, '0') }));
     return v;
   }

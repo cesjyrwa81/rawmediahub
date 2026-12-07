@@ -13,6 +13,7 @@
 <script src="ds/ds_bundle.js"></script>
 <script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
+<script src="./protect.js"></script>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
   <nav data-r="nav" style="display:flex;align-items:center;gap:32px;padding:14px clamp(20px,4vw,48px);border-bottom:2px solid var(--color-divider)">
@@ -40,6 +41,10 @@
   </section>
   <section style="display:{{ gridDisp }};flex-direction:column;gap:24px;padding:48px clamp(20px,4vw,48px) 64px;border-bottom:2px solid var(--color-divider)">
     <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6615 1 0;min-width:0;aspect-ratio:1323/2000;background:var(--color-neutral-200)"><image-slot id="commercial-1" src="assets/commercial/01.jpg" shape="rect" fit="cover" placeholder="commercial 01"></image-slot></div><div style="flex:1.0000 1 0;min-width:0;aspect-ratio:2000/2000;background:var(--color-neutral-200)"><image-slot id="commercial-2" src="assets/commercial/02.jpg" shape="rect" fit="cover" placeholder="commercial 02"></image-slot></div><div style="flex:1.5004 1 0;min-width:0;aspect-ratio:2000/1333;background:var(--color-neutral-200)"><image-slot id="commercial-3" src="assets/commercial/03.jpg" shape="rect" fit="cover" placeholder="commercial 03"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-8" src="assets/commercial/08.jpg" shape="rect" fit="cover" placeholder="commercial 08"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-4" src="assets/commercial/04.jpg" shape="rect" fit="cover" placeholder="commercial 04"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-7" src="assets/commercial/07.jpg" shape="rect" fit="cover" placeholder="commercial 07"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.5000 1 0;min-width:0;aspect-ratio:2400/1600;background:var(--color-neutral-200)"><image-slot id="commercial-6" src="assets/commercial/06.jpg" shape="rect" fit="cover" placeholder="commercial 06"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-14" src="assets/commercial/14.jpg" shape="rect" fit="cover" placeholder="commercial 14"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-12" src="assets/commercial/12.jpg" shape="rect" fit="cover" placeholder="commercial 12"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-13" src="assets/commercial/13.jpg" shape="rect" fit="cover" placeholder="commercial 13"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="commercial-15" src="assets/commercial/15.jpg" shape="rect" fit="cover" placeholder="commercial 15"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:600/900;background:var(--color-neutral-200)"><image-slot id="commercial-20" src="assets/commercial/20.jpg" shape="rect" fit="cover" placeholder="commercial 20"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.5000 1 0;min-width:0;aspect-ratio:2400/1600;background:var(--color-neutral-200)"><image-slot id="commercial-22" src="assets/commercial/22.jpg" shape="rect" fit="cover" placeholder="commercial 22"></image-slot></div></div>
   </section>
   <section style="display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--color-divider)">
     <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:40px clamp(20px,4vw,48px);border-right:2px solid var(--color-divider)"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">← Previous</span><span style="font-family:var(--font-heading);font-weight:800;font-size:clamp(28px,4vw,48px);letter-spacing:-.03em">{{ prevName }}</span></a>
@@ -57,10 +62,10 @@ class Component extends DCLogic {
   renderVals() {
     const cats = [
       ['Fashion', 'Editorials, lookbooks and campaigns for labels with a point of view.'],
-      ['Commercial', 'Product and campaign imagery that sells quietly.'],
-      ['Weddings', 'Ceremonies told as a story, not a checklist.'],
-      ['Portraits', 'Natural light, honest faces, frames worth framing.'],
-      ['Food', 'Menus, cookbooks and restaurant stories, plated in light.'],
+      ['Commercial', 'Product and ad campaign imagery that elevates.'],
+      ['Weddings', 'Ceremonies told as a story, artfully documented. Not a black and white checklist with zero spontaneity.'],
+      ['Portraits', 'Captured moments, frozen in time.'],
+      ['Food', 'Flavour and nutrition as works of art.'],
       ['Cars', 'Rolling shots, studio details and launches.'],
       ['Travel', 'Places as they feel, not as advertised.'],
       ['Photo Essays', 'Personal projects and documentary work shot handheld and unscripted.'],
@@ -75,7 +80,7 @@ class Component extends DCLogic {
       prevName: cats[prev][0], prevHref: href(prev), nextName: cats[next][0], nextHref: href(next),
       imgFilter: (this.props.grayscale ?? false) ? 'grayscale(1) contrast(1.08)' : 'none',
     };
-    const photos = { weddings: 11, fashion: 21, commercial: 3, portraits: 8, food: 7, cars: 18 };
+    const photos = { weddings: 11, fashion: 21, commercial: 23, portraits: 8, food: 7, cars: 18 };
     const cols = { 1: 'span 7', 4: 'span 4', 5: 'span 4', 6: 'span 4', 7: 'span 5', 8: 'span 7', 9: 'span 6', 10: 'span 6', 11: '1 / -1' };
     const count = photos[slug] || 0;
     for (let k = 1; k <= 11; k++) {

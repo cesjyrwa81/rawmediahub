@@ -13,6 +13,7 @@
 <script src="ds/ds_bundle.js"></script>
 <script src="./image-slot.js" data-edit></script>
 <style>body{margin:0;background:var(--color-bg)}a{color:var(--color-text);text-decoration:none}a:hover{color:var(--color-accent)}</style>
+<script src="./protect.js"></script>
 </helmet>
 <div style="max-width:1440px;margin:0 auto;font-family:var(--font-body);color:var(--color-text)">
   <nav data-r="nav" style="display:flex;align-items:center;gap:32px;padding:14px clamp(20px,4vw,48px);border-bottom:2px solid var(--color-divider)">
@@ -39,8 +40,8 @@
     <a href="contact.html" class="btn btn-primary" style="align-self:flex-start">Start an enquiry →</a>
   </section>
   <section style="display:{{ gridDisp }};flex-direction:column;gap:24px;padding:48px clamp(20px,4vw,48px) 64px;border-bottom:2px solid var(--color-divider)">
-    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-1" src="assets/food/01.jpg" shape="rect" fit="cover" placeholder="food 01"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-2" src="assets/food/02.jpg" shape="rect" fit="cover" placeholder="food 02"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-3" src="assets/food/03.jpg" shape="rect" fit="cover" placeholder="food 03"></image-slot></div></div>
-    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-4" src="assets/food/04.jpg" shape="rect" fit="cover" placeholder="food 04"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-5" src="assets/food/05.jpg" shape="rect" fit="cover" placeholder="food 05"></image-slot></div><div style="flex:1.5000 1 0;min-width:0;aspect-ratio:2400/1600;background:var(--color-neutral-200)"><image-slot id="food-6" src="assets/food/06.jpg" shape="rect" fit="cover" placeholder="food 06"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-2" src="assets/food/02.jpg" shape="rect" fit="cover" placeholder="food 02"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-1" src="assets/food/01.jpg" shape="rect" fit="cover" placeholder="food 01"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-3" src="assets/food/03.jpg" shape="rect" fit="cover" placeholder="food 03"></image-slot></div></div>
+    <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-5" src="assets/food/05.jpg" shape="rect" fit="cover" placeholder="food 05"></image-slot></div><div style="flex:1.5000 1 0;min-width:0;aspect-ratio:2400/1600;background:var(--color-neutral-200)"><image-slot id="food-6" src="assets/food/06.jpg" shape="rect" fit="cover" placeholder="food 06"></image-slot></div><div style="flex:0.6667 1 0;min-width:0;aspect-ratio:1600/2400;background:var(--color-neutral-200)"><image-slot id="food-4" src="assets/food/04.jpg" shape="rect" fit="cover" placeholder="food 04"></image-slot></div></div>
     <div data-r="jrow" style="display:flex;gap:24px"><div style="flex:1.5000 1 0;min-width:0;aspect-ratio:2400/1600;background:var(--color-neutral-200)"><image-slot id="food-7" src="assets/food/07.jpg" shape="rect" fit="cover" placeholder="food 07"></image-slot></div></div>
   </section>
   <section style="display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--color-divider)">
@@ -59,10 +60,10 @@ class Component extends DCLogic {
   renderVals() {
     const cats = [
       ['Fashion', 'Editorials, lookbooks and campaigns for labels with a point of view.'],
-      ['Commercial', 'Product and campaign imagery that sells quietly.'],
-      ['Weddings', 'Ceremonies told as a story, not a checklist.'],
-      ['Portraits', 'Natural light, honest faces, frames worth framing.'],
-      ['Food', 'Menus, cookbooks and restaurant stories, plated in light.'],
+      ['Commercial', 'Product and ad campaign imagery that elevates.'],
+      ['Weddings', 'Ceremonies told as a story, artfully documented. Not a black and white checklist with zero spontaneity.'],
+      ['Portraits', 'Captured moments, frozen in time.'],
+      ['Food', 'Flavour and nutrition as works of art.'],
       ['Cars', 'Rolling shots, studio details and launches.'],
       ['Travel', 'Places as they feel, not as advertised.'],
       ['Photo Essays', 'Personal projects and documentary work shot handheld and unscripted.'],
