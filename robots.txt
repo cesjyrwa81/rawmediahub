@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ds/
+Disallow: /Gallery.dc.html
+
+Sitemap: https://www.rawmediahub.com/sitemap.xml
