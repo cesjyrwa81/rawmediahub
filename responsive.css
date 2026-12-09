@@ -25,3 +25,5 @@ img{max-width:100%}
 h1,h2{overflow-wrap:break-word;hyphens:manual}
 body{-webkit-text-size-adjust:100%}
 }
+
+@media (max-width:760px){[data-r~=float-img]{float:none!important;width:100%!important;margin:0 0 28px 0!important}}
